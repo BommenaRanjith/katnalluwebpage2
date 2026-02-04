@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gift Registry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-orange-50 min-h-screen p-6">
+    <div id="content" class="max-w-md mx-auto bg-white p-8 rounded-2xl shadow-lg text-center hidden">
+        <h1 id="title" class="text-3xl font-bold text-orange-800"></h1>
+        <p id="date" class="text-gray-500 mb-6"></p>
+        
+        <div class="text-left space-y-4">
+            <h3 class="font-bold border-b pb-2">Gift Wishlist:</h3>
+            <ul id="giftList" class="list-disc pl-5 space-y-2 text-gray-700"></ul>
+        </div>
+
+        <a id="payBtn" href="#" class="mt-8 block w-full bg-orange-600 text-white font-bold py-3 rounded-full shadow-md">
+            Send Gift (UPI)
+        </a>
+    </div>
+
+    <script>
+        const supabase = supabase.createClient('YOUR_URL', 'YOUR_KEY');
+
+        async function load() {
+            const id = new URLSearchParams(window.location.search).get('id');
+            const { data } = await supabase.from('registries').select('*').eq('user_id', id).single();
+            
+            if (data) {
+                document.getElementById('title').innerText = data.Event_name;
+                document.getElementById('date').innerText = data.Event_Date;
+                const list = document.getElementById('giftList');
+                data.gifts_json.forEach(g => {
+                    const li = document.createElement('li');
+                    li.innerText = g;
+                    list.appendChild(li);
+                });
+                document.getElementById('payBtn').href = `upi://pay?pa=${data.upi_id}&cu=INR`;
+                document.getElementById('content').classList.remove('hidden');
+            }
+        }
+        load();
+    </script>
+</body>
+</html>
