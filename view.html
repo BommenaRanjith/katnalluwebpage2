@@ -21,7 +21,7 @@
     </div>
 
     <script>
-        const supabase = supabase.createClient('YOUR_URL', 'YOUR_KEY');
+        const supabase = supabase.createClient('https://jdzewrfwsrtcemjwxqru.supabase.co','process.env.SUPABASE_KEY' );
 
         async function load() {
             const id = new URLSearchParams(window.location.search).get('id');
